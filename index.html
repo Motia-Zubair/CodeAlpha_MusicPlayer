@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nasheeds</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-full dark-mode theme-bg-primary theme-text-primary">
+
+<div id="app" class="h-full flex flex-col">
+
+  <header class="theme-bg-secondary border-b theme-border px-6 py-4 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <h1 class="text-xl font-bold">Nasheeds</h1>
+      <p class="text-xs theme-text-secondary">Your music sanctuary</p>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <div class="relative">
+        <input type="text" id="search-input" placeholder="Search tracks..." class="theme-bg-tertiary theme-text-primary px-4 py-2 pl-10 rounded-full text-sm w-64 outline-none focus:ring-2 focus:ring-purple-500 transition-all">
+        <svg class="w-4 h-4 theme-text-secondary absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8" stroke-width="2"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65" stroke-width="2"></line>
+        </svg>
+      </div>
+
+      <button id="theme-toggle" class="theme-bg-tertiary p-2 rounded-full hover:opacity-80 transition-opacity">
+        <svg id="moon-icon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" /></svg>
+        <svg id="sun-icon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M4 12H2m20 0h-2m-2.05-6.36l-1.41 1.41M6.34 17.66l-1.41 1.41m0-12.73l1.41 1.41m11.32 11.32l1.41 1.41M12 6a6 6 0 100 12 6 6 0 000-12z" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="flex-1 flex overflow-hidden">
+
+    <aside class="w-72 theme-bg-secondary border-r theme-border flex flex-col">
+      <div class="p-4 border-b theme-border">
+        <div class="flex items-center justify-between mb-4">
+          <h2 class="font-semibold">Playlists</h2>
+          <button id="create-playlist-btn" class="theme-accent theme-accent-hover text-white px-3 py-1 rounded-full text-sm font-medium transition-colors">+ New</button>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button class="genre-filter active px-3 py-1 rounded-full text-xs font-medium theme-accent text-white" data-genre="all">All</button>
+          <button class="genre-filter px-3 py-1 rounded-full text-xs font-medium theme-bg-tertiary theme-text-secondary hover:theme-accent hover:text-white transition-colors" data-genre="maula ya">Maula ya</button>
+          <button class="genre-filter px-3 py-1 rounded-full text-xs font-medium theme-bg-tertiary theme-text-secondary hover:theme-accent hover:text-white transition-colors" data-genre="nabi">Nabi</button>
+          <button class="genre-filter px-3 py-1 rounded-full text-xs font-medium theme-bg-tertiary theme-text-secondary hover:theme-accent hover:text-white transition-colors" data-genre="salam">Salam</button>
+          <button class="genre-filter px-3 py-1 rounded-full text-xs font-medium theme-bg-tertiary theme-text-secondary hover:theme-accent hover:text-white transition-colors" data-genre="ramadan">Ramadan</button>
+        </div>
+      </div>
+
+      <div id="playlists-container" class="flex-1 overflow-y-auto scrollbar-thin p-4 space-y-3"></div>
+    </aside>
+
+    <main class="flex-1 flex flex-col overflow-hidden">
+      <div class="p-6 flex-1 overflow-y-auto scrollbar-thin">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h2 id="current-view-title" class="text-2xl font-bold">All Tracks</h2>
+            <p id="track-count" class="theme-text-secondary text-sm">0 tracks</p>
+          </div>
+          <button id="shuffle-btn" class="flex items-center gap-2 theme-bg-tertiary px-4 py-2 rounded-full hover:opacity-80 transition-opacity">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z" /></svg>
+            <span class="text-sm font-medium">Shuffle</span>
+          </button>
+        </div>
+
+        <div id="tracks-container" class="space-y-2"></div>
+      </div>
+    </main>
+  </div>
+
+  <div id="player-bar" class="theme-bg-secondary border-t theme-border px-6 py-4 flex items-center gap-6">
+    <div class="flex items-center gap-4 w-72">
+      <div class="w-14 h-14 rounded-lg album-art flex items-center justify-center flex-shrink-0">
+        <svg class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" /></svg>
+      </div>
+      <div class="min-w-0">
+        <p id="now-playing-title" class="font-semibold truncate">No track selected</p>
+        <p id="now-playing-artist" class="text-sm theme-text-secondary truncate">Select a track to play</p>
+      </div>
+    </div>
+
+    <div class="flex-1 flex flex-col items-center gap-2">
+      <div class="flex items-center gap-4">
+        <button id="prev-btn" class="p-2 hover:theme-accent-text transition-colors">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z" /></svg>
+        </button>
+
+        <button id="play-pause-btn" class="w-12 h-12 rounded-full theme-accent theme-accent-hover flex items-center justify-center transition-colors">
+          <svg id="play-icon" class="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg>
+          <svg id="pause-icon" class="w-6 h-6 text-white hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+        </button>
+
+        <button id="next-btn" class="p-2 hover:theme-accent-text transition-colors">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-3 w-full max-w-xl">
+        <span id="current-time" class="text-xs theme-text-secondary w-10 text-right">0:00</span>
+        <input type="range" id="progress-bar" class="progress-bar flex-1" value="0" min="0" max="100">
+        <span id="duration" class="text-xs theme-text-secondary w-10">0:00</span>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-4 w-48 justify-end">
+      <input type="range" id="volume-slider" class="volume-slider" value="80" min="0" max="100">
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
